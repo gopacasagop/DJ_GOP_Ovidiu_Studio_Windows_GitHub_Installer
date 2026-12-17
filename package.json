@@ -1,0 +1,52 @@
+{
+  "name": "dj-gop-ovidiu-studio-profesional",
+  "version": "9.4.0",
+  "description": "DJ GOP Ovidiu Studio Profesional — Consolă Profesională de Mixare și Redare Audio pentru Windows",
+  "author": "DJ GOP Ovidiu",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ro.djgopovidiu.studio.profesional",
+    "productName": "DJ GOP Ovidiu Studio Profesional",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "build/icon.ico",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "DJ_GOP_Ovidiu_Studio_Profesional_Setup_${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DJ GOP Ovidiu Studio Profesional",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    }
+  }
+}
